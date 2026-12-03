@@ -1,161 +1,80 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MIA VÉRA | Luxury Haircare</title>
+<title>MIA VÉRA | Haircare</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#fffaf6;color:#49333b;font-family:Georgia,serif}
-header{background:#f5e3e2;padding:18px;text-align:center}
-.logo{font-size:30px;letter-spacing:5px;font-weight:bold}
-header p{font-family:Arial;font-size:11px;letter-spacing:3px}
-nav{padding:14px;text-align:center;background:#fff}
-nav a{color:#704d57;text-decoration:none;margin:0 10px;font:12px Arial}
-.hero{padding:65px 20px;text-align:center;background:linear-gradient(135deg,#f3d8d9,#fff0e5)}
-.hero h1{font-size:39px;margin:8px}
-.hero p{font:14px Arial;line-height:1.7}
-.btn{background:#875e6b;color:white;border:0;padding:13px 22px;cursor:pointer}
-section{padding:35px 18px;text-align:center}
-h2{font-size:27px;font-weight:normal}
-.products{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.product{background:#fff;padding:12px;border:1px solid #f0dfdc}
-.product img{width:100%;height:145px;object-fit:cover;background:#f4e4e0}
-.product h3{font-size:17px}
-.product p{font:13px Arial}
-.price{font-weight:bold}
-.product button{width:100%;margin-top:8px}
-.cart{background:#f5e5e2;padding:22px}
-.cart button{margin:5px}
-footer{background:#513b44;color:white;text-align:center;padding:25px;font:13px Arial}
-.small{font:12px Arial;color:#806b70}
+:root{--rose:#b86f7d;--deep:#713d4a;--cream:#fffaf6;--blush:#f7e8e7;--ink:#34282a;--muted:#806f70;--line:#ead9d7}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink)}
+header{position:sticky;top:0;background:#fffaf6ee;backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid var(--line)}
+.nav{max-width:1150px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-family:Georgia,serif;font-size:27px;letter-spacing:4px;color:var(--deep);font-weight:bold}.logo small{display:block;font:9px Arial;letter-spacing:3px;text-align:center;margin-top:3px}
+nav{display:flex;gap:22px;align-items:center}nav a,.text-link{color:var(--ink);text-decoration:none;font-size:13px;cursor:pointer}nav a:hover,.text-link:hover{color:var(--rose)}
+button{border:0;cursor:pointer;font:inherit}.cart-btn,.primary{background:var(--deep);color:white;padding:12px 18px;border-radius:3px}.cart-btn{white-space:nowrap}.hero{max-width:1150px;margin:28px auto;padding:65px 7%;background:linear-gradient(110deg,#f4e3e1,#fdf5ef 65%,#ead0cf);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;min-height:410px}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-size:11px;font-weight:bold}.hero h1{font:clamp(40px,6vw,66px) Georgia,serif;line-height:1.04;color:var(--deep);margin:15px 0}.hero p{line-height:1.8;color:#665456;max-width:440px}.hero-art{min-height:270px;display:flex;align-items:center;justify-content:center;gap:12px}
+.bottle{width:105px;height:210px;border-radius:20px 20px 12px 12px;background:linear-gradient(90deg,#c58e87,#f5d9cf,#bd827d);box-shadow:12px 18px 28px #70444b33;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;color:#70444b;font:12px Georgia;letter-spacing:2px;padding:10px}
+.bottle:before{content:"";position:absolute;top:-23px;width:42px;height:26px;background:#9e6a68;border-radius:5px 5px 1px 1px}.bottle:nth-child(2){height:175px;width:92px;background:linear-gradient(90deg,#d6b18b,#fff0d9,#c79c76)}.bottle:nth-child(3){height:195px;width:98px;background:linear-gradient(90deg,#c9b6a1,#f5e8d8,#b89f88)}
+.section{max-width:1150px;margin:65px auto;padding:0 22px}.section-head{text-align:center;margin-bottom:28px}.section-head h2{font:36px Georgia,serif;color:var(--deep);margin:9px 0}.section-head p{color:var(--muted);font-size:14px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{background:white;border:1px solid var(--line);padding:13px}.product-art{height:205px;background:linear-gradient(145deg,#f6e9e5,#ead5d2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.product-art .bottle{transform:scale(.72)}.product h3{font:20px Georgia;color:var(--deep);margin:14px 0 5px}.product p{font-size:12px;line-height:1.6;color:var(--muted);min-height:38px}.price{font-weight:bold;color:var(--deep);margin:12px 0}.add{width:100%;padding:11px;background:var(--deep);color:white;border-radius:2px}.add:hover,.primary:hover,.cart-btn:hover{background:var(--rose)}
+.banner{background:var(--blush);padding:40px 22px;text-align:center}.banner h2{font:32px Georgia;color:var(--deep);margin:0 0 10px}.banner p{color:var(--muted);line-height:1.7}
+footer{background:#573640;color:#fff3ef;padding:35px 22px;text-align:center;margin-top:65px}footer .logo{color:#fff3ef}footer p{font-size:12px;line-height:1.7;color:#e8d5d4}
+.modal-bg{position:fixed;inset:0;background:#24161988;z-index:10;display:none;justify-content:flex-end}.drawer{background:var(--cream);height:100%;width:min(440px,100%);padding:25px;overflow:auto}.drawer-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.drawer h2{font:28px Georgia;color:var(--deep)}.close{background:transparent;font-size:27px;color:var(--deep)}.cart-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:15px 0;font-size:14px}.qty button{background:var(--blush);padding:4px 9px;color:var(--deep)}.total{display:flex;justify-content:space-between;font-weight:bold;margin:22px 0;font-size:18px}.empty{color:var(--muted);padding:30px 0;text-align:center}
+.page{display:none;max-width:900px;margin:55px auto;padding:0 22px;min-height:48vh}.page.active{display:block}.page h1{font:42px Georgia;color:var(--deep)}.page p{line-height:1.8;color:var(--muted)}.checkout-box{background:white;border:1px solid var(--line);padding:25px;max-width:600px}.checkout-box label{display:block;font-size:13px;margin:13px 0 5px}.checkout-box input,.checkout-box textarea{width:100%;padding:12px;border:1px solid var(--line);background:#fffdfb}.notice{font-size:12px;color:var(--muted);background:var(--blush);padding:12px;margin:15px 0;line-height:1.6}.success{font:30px Georgia;color:var(--deep)}
+@media(max-width:800px){nav{gap:10px}nav a{font-size:12px}.products{grid-template-columns:repeat(2,1fr)}.hero{margin:12px;grid-template-columns:1fr;padding:42px 25px}.hero-art{min-height:210px}.section{margin:45px auto}}
+@media(max-width:520px){.nav{flex-wrap:wrap}.logo{font-size:23px}nav{order:3;width:100%;justify-content:space-between}.cart-btn{margin-left:auto}.products{gap:10px}.product-art{height:160px}.product-art .bottle{transform:scale(.58)}.hero h1{font-size:45px}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">MIA VÉRA</div>
-<p>THE ART OF BEAUTIFUL HAIR</p>
-</header>
-
-<nav>
-<a href="#home">HOME</a>
-<a href="#shop">SHOP</a>
-<a href="#about">ABOUT</a>
-<a href="#cart">CART 🛍️</a>
-</nav>
-
-<div class="hero" id="home">
-<p>YOUR HAIR, YOUR BEAUTY</p>
-<h1>Love Your Hair.<br>Every Day.</h1>
-<p>Discover your hair's natural beauty with our complete haircare collection.</p>
-<a href="#shop"><button class="btn">EXPLORE COLLECTION</button></a>
-</div>
-
-<section id="shop">
-<p class="small">DISCOVER YOUR FAVOURITES</p>
-<h2>Our Haircare Collection</h2>
-<div class="products">
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500" alt="Hair shampoo">
-<h3>Luxury Shampoo</h3>
-<p>Gentle everyday hair cleansing.</p>
-<p class="price">₹499</p>
-<button class="btn" onclick="add('Luxury Shampoo',499)">Add to Cart</button>
-</div>
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=500" alt="Hair conditioner">
-<h3>Silky Conditioner</h3>
-<p>Soft and manageable hair.</p>
-<p class="price">₹399</p>
-<button class="btn" onclick="add('Silky Conditioner',399)">Add to Cart</button>
-</div>
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500" alt="Hair mask">
-<h3>Deep Repair Hair Mask</h3>
-<p>A nourishing haircare treatment.</p>
-<p class="price">₹599</p>
-<button class="btn" onclick="add('Deep Repair Hair Mask',599)">Add to Cart</button>
-</div>
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500" alt="Hair serum">
-<h3>Shine Hair Serum</h3>
-<p>Beautiful-looking glossy hair.</p>
-<p class="price">₹349</p>
-<button class="btn" onclick="add('Shine Hair Serum',349)">Add to Cart</button>
-</div>
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=500" alt="Hair oil">
-<h3>Nourishing Hair Oil</h3>
-<p>Everyday hair nourishment.</p>
-<p class="price">₹299</p>
-<button class="btn" onclick="add('Nourishing Hair Oil',299)">Add to Cart</button>
-</div>
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500" alt="Hair care kit">
-<h3>Complete Haircare Kit</h3>
-<p>Your haircare essentials together.</p>
-<p class="price">₹1,499</p>
-<button class="btn" onclick="add('Complete Haircare Kit',1499)">Add to Cart</button>
-</div>
-
-</div>
+<header><div class="nav">
+  <div class="logo">MIA VÉRA<small>HAIRCARE STUDIO</small></div>
+  <nav><a onclick="showPage('home')">HOME</a><a onclick="showPage('shop')">SHOP</a><a onclick="showPage('about')">ABOUT</a><a onclick="showPage('contact')">CONTACT</a></nav>
+  <button class="cart-btn" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button>
+</div></header>
+<main id="home">
+<section class="hero">
+ <div><div class="eyebrow">A little care goes a long way</div><h1>Your Hair.<br>Your Confidence.</h1><p>Thoughtful everyday haircare, created to make your routine feel special. Explore five essentials: hair oil, serum, shampoo, conditioner and a weekly hair mask.</p><button class="primary" onclick="showPage('shop')">SHOP THE COLLECTION</button></div>
+ <div class="hero-art"><div class="bottle">MIA VÉRA<br>HAIR OIL</div><div class="bottle">MIA VÉRA<br>SERUM</div><div class="bottle">MIA VÉRA<br>MASK</div></div>
 </section>
-
-<section class="cart" id="cart">
-<h2>Your Shopping Bag 🛍️</h2>
-<div id="items">Your cart is empty.</div>
-<h3 id="total">Total: ₹0</h3>
-<button class="btn" onclick="checkout()">Proceed to Checkout</button>
-<p class="small">Demo checkout only. No real payment is collected.</p>
-</section>
-
-<section id="about">
-<h2>About MIA VÉRA</h2>
-<p>Beauty begins with care. MIA VÉRA brings together haircare essentials for your everyday beauty ritual.</p>
-</section>
-
-<footer>
-<div class="logo">MIA VÉRA</div>
-<p>Elegance in Every Strand.</p>
-<p>© 2026 MIA VÉRA. College Project.</p>
-</footer>
-
+<section class="section"><div class="section-head"><div class="eyebrow">The essentials</div><h2>Find Your Haircare Favourites</h2><p>Simple steps. A little everyday luxury.</p></div><div class="products" id="homeProducts"></div></section>
+<section class="banner"><h2>Care that feels like you.</h2><p>Explore the MIA VÉRA collection and make room for a haircare routine you love.</p><button class="primary" onclick="showPage('shop')">EXPLORE ALL PRODUCTS</button></section>
+</main>
+<section id="shop" class="page"><div class="eyebrow">MIA VÉRA collection</div><h1>Shop Haircare</h1><p>Explore our five-piece sample collection. Product details and prices are created for this college project demonstration.</p><div class="products" id="shopProducts"></div></section>
+<section id="about" class="page"><div class="eyebrow">Our story</div><h1>About MIA VÉRA</h1><p>MIA VÉRA is a proposed haircare brand created as a college business project. Our concept is to make everyday haircare feel simple, thoughtful and accessible.</p><p>Our imagined collection includes hair oil, hair serum, shampoo, conditioner and a weekly hair mask. We believe a good haircare routine should be easy to understand and enjoyable to follow.</p><div class="notice">College project concept: MIA VÉRA is a demonstration brand. Products shown here are sample concepts and are not currently available for purchase.</div></section>
+<section id="contact" class="page"><div class="eyebrow">We would love to hear from you</div><h1>Contact Us</h1><p>For this college project demonstration, use the sample contact details below.</p><p><b>Email:</b> hello@miavera.example<br><b>Instagram:</b> @miavera.haircare<br><b>Location:</b> Coimbatore, Tamil Nadu, India</p><div class="notice">These are illustrative contact details, not active customer-support channels.</div></section>
+<section id="checkout" class="page"><div class="eyebrow">Almost there</div><h1>Checkout</h1><div class="checkout-box"><p>Enter sample details to demonstrate the checkout process.</p><form id="checkoutForm">
+<label>Full name</label><input required id="customerName" placeholder="Your name">
+<label>Email address</label><input required type="email" id="customerEmail" placeholder="you@example.com">
+<label>Delivery address</label><textarea required id="customerAddress" rows="3" placeholder="Sample address"></textarea>
+<div class="notice">Demo checkout only. No payment will be collected, no real order will be placed, and do not enter real personal or payment information.</div>
+<div class="total"><span>Demo total</span><span id="checkoutTotal">₹0</span></div>
+<button class="primary" type="submit">PLACE DEMO ORDER</button>
+</form></div></section>
+<section id="confirmation" class="page"><div class="success">Thank you for exploring MIA VÉRA!</div><p id="confirmationText">Your sample order demonstration is complete.</p><div class="notice">This is a simulated confirmation for a college project. It is not a real purchase.</div><button class="primary" onclick="showPage('shop')">CONTINUE SHOPPING</button></section>
+<footer><div class="logo">MIA VÉRA</div><p>YOUR HAIR. YOUR CONFIDENCE. YOUR CARE.<br>College project demonstration website · No real products or payments</p><p>© 2026 MIA VÉRA — Student project concept</p></footer>
+<div class="modal-bg" id="cartModal" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawer-top"><h2>Your Shopping Bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="total"><span>Total</span><span id="cartTotal">₹0</span></div><button class="primary" style="width:100%" onclick="goCheckout()">PROCEED TO CHECKOUT</button><p class="notice">Demo cart only. No real purchase or payment.</p></div></div>
 <script>
-let cart=[];
-function add(name,price){
-cart.push({name,price});
-showCart();
-alert(name+' added to your cart!');
-}
-function showCart(){
-let box=document.getElementById('items');
-let total=0;
-box.innerHTML='';
-cart.forEach((item,i)=>{
-total+=item.price;
-box.innerHTML+=`<p>${item.name} - ₹${item.price} <button onclick="removeItem(${i})">Remove</button></p>`;
-});
-if(cart.length===0)box.innerHTML='Your cart is empty.';
-document.getElementById('total').innerText='Total: ₹'+total;
-}
-function removeItem(i){
-cart.splice(i,1);
-showCart();
-}
-function checkout(){
-if(cart.length===0){
-alert('Please add a product first!');
-return;
-}
-alert('Thank you for shopping with MIA VÉRA! This is a college project checkout demonstration.');
-}
+const products=[
+{id:1,name:"Nourish Hair Oil",price:299,desc:"A sample concept for a nourishing pre-wash hair oil.",type:"OIL",tag:"NOURISH"},
+{id:2,name:"Smooth Finish Serum",price:349,desc:"A sample concept for smoother-looking, glossy hair.",type:"SERUM",tag:"SMOOTH"},
+{id:3,name:"Gentle Daily Shampoo",price:329,desc:"A sample concept for a gentle everyday cleansing shampoo.",type:"SHAMPOO",tag:"CLEANSE"},
+{id:4,name:"Soft Care Conditioner",price:299,desc:"A sample concept to help hair feel soft and manageable.",type:"CARE",tag:"SOFTEN"},
+{id:5,name:"Repair & Restore Hair Mask",price:399,desc:"A sample weekly-care concept for dry, rough-feeling lengths.",type:"MASK",tag:"RESTORE"}
+];
+let cart=JSON.parse(localStorage.getItem("miaveraCart")||"[]");
+function art(p){return `<div class="product-art"><div class="bottle">MIA VÉRA<br>${p.type}</div></div>`}
+function card(p){return `<article class="product">${art(p)}<h3>${p.name}</h3><p>${p.desc}</p><div class="price">₹${p.price}</div><button class="add" onclick="addToCart(${p.id})">ADD TO BAG</button></article>`}
+document.getElementById("homeProducts").innerHTML=products.map(card).join("");
+document.getElementById("shopProducts").innerHTML=products.map(card).join("");
+function save(){localStorage.setItem("miaveraCart",JSON.stringify(cart));updateCart()}
+function addToCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();openCart()}
+function updateCart(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartTotal").textContent="₹"+cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{let p=products.find(p=>p.id===x.id);return `<div class="cart-row"><div><b>${p.name}</b><br>₹${p.price} × ${x.qty}<div class="qty"><button onclick="changeQty(${p.id},-1)">−</button> ${x.qty} <button onclick="changeQty(${p.id},1)">+</button></div></div><b>₹${p.price*x.qty}</b></div>`}).join(""):'<div class="empty">Your bag is waiting for something lovely.</div>'}
+function changeQty(id,n){let x=cart.find(x=>x.id===id);x.qty+=n;if(x.qty<=0)cart=cart.filter(x=>x.id!==id);save()}
+function openCart(){document.getElementById("cartModal").style.display="flex";updateCart()}
+function closeCart(){document.getElementById("cartModal").style.display="none"}
+function showPage(id){document.getElementById("home").style.display=id==="home"?"block":"none";document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));if(id!=="home")document.getElementById(id).classList.add("active");window.scrollTo(0,0)}
+function goCheckout(){if(!cart.length){alert("Your bag is empty. Add a product first.");return}closeCart();let total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);document.getElementById("checkoutTotal").textContent="₹"+total;showPage("checkout")}
+document.getElementById("checkoutForm").addEventListener("submit",e=>{e.preventDefault();let name=document.getElementById("customerName").value;document.getElementById("confirmationText").textContent="Thank you, "+name+". Your sample checkout demonstration is complete.";cart=[];save();e.target.reset();showPage("confirmation")});
+updateCart();
 </script>
-</body>
-</html>
+</body></html>
